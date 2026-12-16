@@ -31,9 +31,8 @@ const AppContext = createContext<AppState | null>(null);
 
 async function requestAnalysis(file: MediaFile): Promise<AnalysisResult | null> {
   const apiBase =
-    (import.meta.env.VITE_API_BASE_URL as string | undefined) ||
-    'http://127.0.0.1:8000';
-
+  (import.meta.env.VITE_API_BASE_URL as string | undefined) ||
+  'https://deepshield-backend-shiv.onrender.com';
   if (!file.raw) {
     throw new Error('Original media file is missing.');
   }
