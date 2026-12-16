@@ -1,0 +1,19 @@
+# Python
+backend/.venv/
+backend/__pycache__/
+backend/*.pyc
+backend/uploads/
+backend/.env
+**/__pycache__/
+*.py[cod]
+
+# Node
+**/node_modules/
+**/dist/
+**/.vite/
+
+# Environment files
+**/.env
+**/.env.*
+!**/.env.example
+**/.bolt/
