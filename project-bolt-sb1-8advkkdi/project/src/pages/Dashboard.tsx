@@ -109,7 +109,7 @@ export function Dashboard({ onNavigate }: DashboardProps) {
   useEffect(() => {
     const checkBackend = async () => {
       try {
-        const response = await fetch('http://127.0.0.1:8000/health');
+       const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || 'https://deepshield-backend-shiv.onrender.com'}/health`);
 
         if (!response.ok) {
           throw new Error('Backend health check failed');
@@ -255,7 +255,7 @@ export function Dashboard({ onNavigate }: DashboardProps) {
       ? 'Checking backend...'
       : backendStatus === 'connected'
       ? 'Backend connected'
-      : 'Backend not connected'}
+      : 'Backend not  connected'}
   </p>
 
   <p className="mt-1 text-xs leading-relaxed text-slate-400">
