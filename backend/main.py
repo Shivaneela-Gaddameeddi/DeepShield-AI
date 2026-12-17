@@ -41,7 +41,32 @@ ALLOWED_EXTENSIONS = {
 UPLOAD_DIR = Path(__file__).resolve().parent / "uploads"
 UPLOAD_DIR.mkdir(exist_ok=True)
 
+def detect_faces(image_path: Path):
+    try:
+        image = cv2.imread(str(image_path))
 
+        if image is None:
+            return 0
+
+        gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+
+        face_detector = cv2.CascadeClassifier(
+            cv2.data.haarcascades +
+            "haarcascade_frontalface_default.xml"
+        )
+
+        faces = face_detector.detectMultiScale(
+            gray,
+            scaleFactor=1.1,
+            minNeighbors=5,
+            minSize=(30, 30)
+        )
+
+        return len(faces)
+
+    except Exception as e:
+        print("Face detection error:", e)
+        return 0
 
 
 def detect_image(image_path: Path):
@@ -52,7 +77,10 @@ def detect_image(image_path: Path):
                 "verdict": None,
                 "confidence": None
             }
-
+        
+        face_count = detect_faces(image_path)
+        print("IMAGE DETECTION FUNCTION CALLED")
+        print("FACES DETECTED:", face_count)
         # Open uploaded image
         image = Image.open(image_path).convert("RGB")
         image = image.resize((260, 260))
@@ -97,11 +125,13 @@ def detect_image(image_path: Path):
         confidence = max(fake_probability, real_probability) * 100
 
         return {
-            "status": "completed",
-            "verdict": verdict,
-            "confidence": round(confidence, 2),
-            "fake_probability": round(fake_probability * 100, 2),
-            "real_probability": round(real_probability * 100, 2)
+             "status": "completed",
+             "verdict": verdict,
+             "confidence": round(confidence, 2),
+             "fake_probability": round(fake_probability * 100, 2),
+             "real_probability": round(real_probability * 100, 2),
+             "face_count": face_count,
+             "face_detected": face_count > 0
         }
 
     except Exception as e:

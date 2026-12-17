@@ -33,6 +33,7 @@ async function requestAnalysis(file: MediaFile): Promise<AnalysisResult | null> 
   const apiBase =
   (import.meta.env.VITE_API_BASE_URL as string | undefined) ||
   'https://deepshield-backend-shiv.onrender.com';
+  console.log("DEEPSHIELD API URL:", apiBase);
   if (!file.raw) {
     throw new Error('Original media file is missing.');
   }

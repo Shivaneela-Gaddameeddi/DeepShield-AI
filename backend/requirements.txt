@@ -4,4 +4,4 @@ python-multipart
 numpy
 Pillow
 onnxruntime
-opencv-python-headless
+opencv-contrib-python==5.1.0.95
