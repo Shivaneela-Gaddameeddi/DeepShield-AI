@@ -8,7 +8,7 @@ import uuid
 from PIL.ExifTags import TAGS
 import numpy as np
 import onnxruntime as ort
-from PIL import Image
+from PIL import Image, ImageOps
 import cv2
 
 app = FastAPI(
@@ -81,12 +81,15 @@ def detect_image(image_path: Path):
         face_count = detect_faces(image_path)
         print("IMAGE DETECTION FUNCTION CALLED")
         print("FACES DETECTED:", face_count)
-        # Open uploaded image
-        image = Image.open(image_path).convert("RGB")
+                # Open uploaded image
+        image = Image.open(image_path)
+        image = ImageOps.exif_transpose(image)
+        image = image.convert("RGB")
         image = image.resize((260, 260))
 
         # Convert image to NumPy array
         image_array = np.array(image).astype(np.float32) / 255.0
+
 
         # ImageNet normalization
         mean = np.array([0.485, 0.456, 0.406], dtype=np.float32)
